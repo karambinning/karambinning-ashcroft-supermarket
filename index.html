@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ashcroft Supermarket · Bute Street, Luton · Your corner shop, since the morning paper</title>
+  <meta name="description" content="Ashcroft Supermarket on Bute Street, Luton — a neighbourhood convenience store open 7am to 10pm. Fresh produce, dairy, frozen, food to go, the bits you forgot." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --steel: #2C5F8D;
+      --steel-dark: #1F4666;
+      --ivory: #F5F0E8;
+      --ivory-warm: #EFE7D6;
+      --ink: #0F2138;
+      --ink-soft: #2A3D55;
+      --marmalade: #E08A3C;
+      --rule: #D9CFBE;
+      --display: "Bricolage Grotesque", Georgia, serif;
+      --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --measure: 62ch;
+      --rhythm: clamp(1rem, 0.7rem + 0.6vw, 1.15rem);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: var(--rhythm);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    /* Subtle paper grain — kills digital flatness without a PNG */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(15,33,56,0.04) 1px, transparent 1px);
+      background-size: 3px 3px;
+      mix-blend-mode: multiply;
+      z-index: 1;
+    }
+
+    h1, h2, h3, h4, .display { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; line-height: 0.95; margin: 0; }
+    h2 { font-size: clamp(2.1rem, 1rem + 3.5vw, 3.8rem); letter-spacing: -0.025em; }
+    h3 { font-size: clamp(1.15rem, 0.9rem + 0.6vw, 1.4rem); font-weight: 600; letter-spacing: -0.01em; }
+    p  { text-wrap: pretty; max-width: var(--measure); margin: 0 0 1rem; }
+    a  { color: inherit; }
+
+    /* ─────────── TOP NAV ─────────── */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(245, 240, 232, 0.92);
+      backdrop-filter: saturate(140%) blur(6px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .topbar__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.85rem clamp(1rem, 3vw, 2.5rem);
+      max-width: 1400px; margin: 0 auto;
+    }
+    .brand {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.55rem;
+    }
+    .brand__dot {
+      width: 0.7rem; height: 0.7rem; border-radius: 999px;
+      background: var(--steel); display: inline-block;
+    }
+    nav.primary { display: flex; gap: clamp(0.8rem, 1.5vw, 1.6rem); font-family: var(--display); font-size: 0.95rem; font-weight: 600; }
+    nav.primary a {
+      text-decoration: none; color: var(--ink-soft);
+      padding: 0.25rem 0; position: relative;
+      transition: color 180ms ease;
+    }
+    nav.primary a::after {
+      content: ""; position: absolute; inset: auto 0 -2px 0; height: 1px;
+      background: var(--steel); transform: scaleX(0); transform-origin: left;
+      transition: transform 220ms ease;
+    }
+    nav.primary a:hover { color: var(--ink); }
+    nav.primary a:hover::after { transform: scaleX(1); }
+    @media (max-width: 640px) { nav.primary { display: none; } }
+
+    /* ─────────── HERO ─────────── */
+    .hero {
+      position: relative;
+      background: var(--steel);
+      color: var(--ivory);
+      padding: clamp(4rem, 7vw, 7rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: auto -10% -40% auto;
+      width: 60vw; height: 60vw; max-width: 800px; max-height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(245,240,232,0.18), transparent 60%);
+      z-index: -1;
+    }
+    .hero__inner { max-width: 1400px; margin: 0 auto; }
+    .hero__eyebrow {
+      font-family: var(--display);
+      font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ivory);
+      opacity: 0.85;
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero__eyebrow::before {
+      content: ""; width: 2.4rem; height: 1px; background: var(--ivory); opacity: 0.6;
+    }
+    .hero__wordmark {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(3.4rem, 14vw, 11rem);
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      color: var(--ivory);
+      margin: 0;
+    }
+    .hero__wordmark em {
+      font-style: normal;
+      color: var(--marmalade);
+      font-family: var(--serif);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -0.01em;
+      font-size: 0.55em;
+      display: block;
+      margin-top: 0.4rem;
+      opacity: 0.95;
+    }
+    .hero__meta {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.4rem 2rem;
+      margin-top: 2.5rem;
+      max-width: 60ch;
+      font-family: var(--serif);
+      color: var(--ivory);
+      opacity: 0.95;
+    }
+    @media (min-width: 640px) {
+      .hero__meta { grid-template-columns: auto 1fr; }
+    }
+    .hero__meta dt {
+      font-family: var(--display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      padding-top: 0.25rem;
+    }
+    .hero__meta dd { margin: 0; font-size: 1.05rem; line-height: 1.5; }
+
+    /* ─────────── MARQUEE STRIP ─────────── */
+    .strip {
+      background: var(--ink);
+      color: var(--ivory);
+      overflow: hidden;
+      border-top: 1px solid rgba(245,240,232,0.08);
+      border-bottom: 1px solid rgba(245,240,232,0.08);
+    }
+    .strip__track {
+      display: inline-flex; gap: 3rem; white-space: nowrap;
+      padding: 0.95rem 0;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      animation: scroll 38s linear infinite;
+    }
+    .strip__track span { display: inline-flex; align-items: center; gap: 1.5rem; }
+    .strip__track span::after {
+      content: "✦";
+      color: var(--marmalade);
+      font-size: 0.7em;
+    }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .strip__track { animation: none; } }
+
+    /* ─────────── SECTIONS / SLABS ─────────── */
+    section.slab {
+      padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+      position: relative;
+      z-index: 2;
+    }
+    .slab--cream { background: var(--ivory); color: var(--ink); }
+    .slab--warm  { background: var(--ivory-warm); color: var(--ink); }
+    .slab--steel { background: var(--steel); color: var(--ivory); }
+    .slab--ink   { background: var(--ink); color: var(--ivory); }
+    .slab__inner { max-width: 1280px; margin: 0 auto; }
+    .slab__head { display: grid; gap: 0.7rem; margin-bottom: 2.5rem; }
+    .slab__head .label {
+      font-family: var(--display);
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(1.4rem); }
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: rise both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 28%;
+      }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(1.4rem); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+    }
+    @supports not (animation-timeline: view()) {
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; animation: none; }
+    }
+
+    /* ─────────── ABOUT ─────────── */
+    .about {
+      display: grid;
+      gap: clamp(2rem, 4vw, 4rem);
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+    @media (min-width: 880px) {
+      .about { grid-template-columns: 1.1fr 1fr; }
+    }
+    .about__lead {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 0.9rem + 0.9vw, 1.7rem);
+      line-height: 1.42;
+      font-weight: 400;
+      max-width: 32ch;
+    }
+    .about__lead em {
+      font-style: italic;
+      color: var(--steel);
+    }
+    .about__body p { margin-bottom: 1.1rem; }
+
+    .pull {
+      margin-top: 2.5rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1.5rem;
+    }
+    .pull > div { display: grid; gap: 0.2rem; }
+    .pull dt {
+      font-family: var(--display);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      opacity: 0.65;
+    }
+    .pull dd {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(1.4rem, 0.9rem + 1.4vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--steel);
+      line-height: 1;
+    }
+
+    /* ─────────── AISLES (services) ─────────── */
+    .aisles {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+      counter-reset: aisle;
+    }
+    @media (min-width: 720px) { .aisles { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1080px) { .aisles { grid-template-columns: repeat(3, 1fr); } }
+
+    .aisle {
+      counter-increment: aisle;
+      position: relative;
+      padding: 2.2rem 1.6rem 1.8rem;
+      background: rgba(245,240,232,0.05);
+      border: 1px solid rgba(245,240,232,0.18);
+      border-radius: 2px;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      transition: background 220ms ease, transform 220ms ease, border-color 220ms ease;
+    }
+    .aisle:hover {
+      background: rgba(245,240,232,0.1);
+      border-color: rgba(245,240,232,0.4);
+      transform: translateY(-2px);
+    }
+    .aisle::before {
+      content: counter(aisle, decimal-leading-zero);
+      position: absolute; top: 1rem; right: 1.2rem;
+      font-family: var(--display);
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.18em;
+      opacity: 0.55;
+    }
+    .aisle h3 {
+      font-family: var(--display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--marmalade);
+    }
+    .aisle p {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--ivory);
+      opacity: 0.9;
+      max-width: none;
+    }
+
+    /* ─────────── GALLERY PLACEHOLDER ─────────── */
+    .gallery {
+      display: grid;
+      gap: 0.8rem;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 720px) { .gallery { grid-template-columns: repeat(4, 1fr); } }
+    .tile {
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(160deg, var(--ivory-warm), var(--rule));
+      display: flex; align-items: end; justify-content: start;
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .tile:nth-child(odd) {
+      background: linear-gradient(160deg, var(--steel) 0%, var(--steel-dark) 100%);
+      color: var(--ivory);
+    }
+    .tile:nth-child(3) {
+      background: linear-gradient(160deg, var(--marmalade), #B45F1D);
+      color: var(--ivory);
+      aspect-ratio: 4 / 5;
+    }
+    .tile span {
+      font-family: var(--display);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .tile::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 6px 6px;
+    }
+    .gallery__note {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-top: 1.5rem;
+      max-width: 50ch;
+    }
+
+    /* ─────────── CONTACT / LETTERHEAD ─────────── */
+    .letterhead {
+      display: grid;
+      gap: clamp(2rem, 4vw, 4rem);
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 880px) {
+      .letterhead { grid-template-columns: 1.1fr 1fr; }
+    }
+    .letterhead h2 {
+      font-size: clamp(2.4rem, 1.3rem + 3.5vw, 4.5rem);
+      color: var(--ivory);
+      margin-bottom: 1.5rem;
+    }
+    .letterhead h2 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--marmalade);
+      letter-spacing: -0.01em;
+    }
+    .address-block {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--ivory);
+      opacity: 0.95;
+      max-width: none;
+    }
+    .address-block strong {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0;
+    }
+    .hours {
+      margin-top: 2rem;
+      border-top: 1px solid rgba(245,240,232,0.2);
+      padding-top: 1.5rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .hours__row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      font-family: var(--display);
+      font-size: 0.95rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed rgba(245,240,232,0.15);
+    }
+    .hours__row:last-child { border-bottom: 0; }
+    .hours__row span:last-child { font-variant-numeric: tabular-nums; color: var(--marmalade); font-weight: 600; }
+
+    .map {
+      position: relative;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(245,240,232,0.18);
+      background: var(--ink-soft);
+      min-height: 320px;
+    }
+    .map iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      border: 0;
+      filter: grayscale(0.25) contrast(0.95);
+    }
+
+    /* ─────────── FOOTER ─────────── */
+    footer {
+      background: var(--ivory-warm);
+      color: var(--ink);
+      padding: 2.5rem clamp(1rem, 4vw, 3rem) 3rem;
+      border-top: 1px solid var(--rule);
+      position: relative;
+      z-index: 2;
+    }
+    .footer__inner {
+      max-width: 1280px; margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+      align-items: end;
+    }
+    @media (min-width: 720px) {
+      .footer__inner { grid-template-columns: 1fr auto; }
+    }
+    .footer__mark {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      color: var(--steel);
+    }
+    .footer__meta {
+      font-family: var(--display);
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--ink-soft);
+      opacity: 0.75;
+      text-align: left;
+    }
+    @media (min-width: 720px) { .footer__meta { text-align: right; } }
+
+    /* Skip-link / focus */
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus {
+      left: 1rem; top: 1rem; padding: 0.5rem 0.85rem;
+      background: var(--ink); color: var(--ivory);
+      font-family: var(--display); font-weight: 600; font-size: 0.85rem;
+      z-index: 100;
+    }
+    :focus-visible {
+      outline: 2px solid var(--marmalade);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#about" class="skip">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#top" class="brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        Ashcroft
+      </a>
+      <nav class="primary" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#aisles">Aisles</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ─── HERO ─── -->
+    <section class="hero" aria-label="Ashcroft Supermarket — Bute Street, Luton">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">Bute&nbsp;Street&nbsp;·&nbsp;Luton&nbsp;LU1</p>
+        <h1 class="hero__wordmark">
+          Ashcroft<br>Supermarket.
+          <em>Your corner of Bute Street.</em>
+        </h1>
+        <dl class="hero__meta">
+          <dt>Open today</dt><dd>7am — 10pm · later than the kitchen across the road</dd>
+          <dt>What's inside</dt><dd>Top-up grocery, fresh produce, dairy, frozen, food to go, the bits you forgot</dd>
+          <dt>The walk</dt><dd>Two minutes from the Hat Factory · five from Luton Station</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ─── MARQUEE STRIP ─── -->
+    <div class="strip" aria-hidden="true">
+      <div class="strip__track">
+        <span>Open 7am to 10pm, Monday through Saturday</span>
+        <span>Sundays · 8am to 9pm</span>
+        <span>Fresh dairy in by sunrise</span>
+        <span>Food to go from the morning</span>
+        <span>Forgot something? We probably have it</span>
+        <span>47–53 Bute Street, Luton LU1 2EP</span>
+        <!-- duplicate for seamless loop -->
+        <span>Open 7am to 10pm, Monday through Saturday</span>
+        <span>Sundays · 8am to 9pm</span>
+        <span>Fresh dairy in by sunrise</span>
+        <span>Food to go from the morning</span>
+        <span>Forgot something? We probably have it</span>
+        <span>47–53 Bute Street, Luton LU1 2EP</span>
+      </div>
+    </div>
+
+    <!-- ─── ABOUT ─── -->
+    <section class="slab slab--cream" id="about">
+      <div class="slab__inner">
+        <div class="slab__head reveal">
+          <span class="label">01 · About</span>
+          <h2>A shop on a busy street, run by people who notice when you've not been in for a few days.</h2>
+        </div>
+
+        <div class="about">
+          <div class="about__lead reveal">
+            Ashcroft has been the <em>everyday stop</em> on Bute Street for as long as most of the neighbours have been here — the milk-and-bread run before work, the late tin of tomatoes on the way home, the box of biscuits on the way to your nan's.
+          </div>
+          <div class="about__body reveal">
+            <p>
+              We're an independent convenience supermarket sitting at numbers 47 to 53, right where Bute Street picks up its pace toward the railway. The shop is built for the rhythm of the street: dense flats above us, students walking past at all hours, families restocking on the way back from the bus, and a steady morning crowd who know what aisle to head for without looking up.
+            </p>
+            <p>
+              We're not trying to be the weekly big-shop. We are trying to be the one that's already open at seven, still open at ten, and stocking the thing you only realised you needed when you got home.
+            </p>
+
+            <dl class="pull reveal">
+              <div>
+                <dt>Open</dt>
+                <dd>15 hrs</dd>
+              </div>
+              <div>
+                <dt>Address</dt>
+                <dd>47–53</dd>
+              </div>
+              <div>
+                <dt>Postcode</dt>
+                <dd>LU1 2EP</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── AISLES (services) ─── -->
+    <section class="slab slab--ink" id="aisles">
+      <div class="slab__inner">
+        <div class="slab__head reveal">
+          <span class="label" style="color: var(--marmalade); opacity: 1;">02 · Aisles &amp; what we stock</span>
+          <h2 style="color: var(--ivory);">The list isn't exhaustive. It's never meant to be.</h2>
+        </div>
+
+        <div class="aisles">
+          <article class="aisle reveal">
+            <h3>Top-up grocery</h3>
+            <p>Bread, eggs, milk, the loaf of sliced white at midnight, the tin of beans that finishes off the fry-up. The everyday spine of the shop.</p>
+          </article>
+
+          <article class="aisle reveal">
+            <h3>Fresh produce</h3>
+            <p>Onions, potatoes, the bag of lemons for Sunday, peppers, bananas by the till. Restocked daily, not weekly.</p>
+          </article>
+
+          <article class="aisle reveal">
+            <h3>Fresh dairy</h3>
+            <p>Full-fat, semi, oat for the flat next door who only does barista. Yoghurt, butter, cheese the kids will actually eat.</p>
+          </article>
+
+          <article class="aisle reveal">
+            <h3>Frozen aisle</h3>
+            <p>Chips, peas, garlic bread, the bag of prawns for when you've gone braver than usual. Ice cream by the door in summer.</p>
+          </article>
+
+          <article class="aisle reveal">
+            <h3>Food to go</h3>
+            <p>Morning rolls, sandwiches, drinks cold from the fridge, the snack to settle the bus journey. In and out in a minute.</p>
+          </article>
+
+          <article class="aisle reveal">
+            <h3>The bits you forgot</h3>
+            <p>Toothpaste at half-past nine. A birthday card on the way. Loo roll because someone didn't say. The aisle that saves the evening.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── GALLERY PLACEHOLDER ─── -->
+    <section class="slab slab--warm" id="gallery">
+      <div class="slab__inner">
+        <div class="slab__head reveal">
+          <span class="label">03 · Through the doors</span>
+          <h2>Photographs to come.</h2>
+        </div>
+
+        <div class="gallery" aria-label="Gallery placeholder">
+          <div class="tile reveal"><span>The shopfront</span></div>
+          <div class="tile reveal"><span>Aisle one</span></div>
+          <div class="tile reveal"><span>Fresh in</span></div>
+          <div class="tile reveal"><span>By the till</span></div>
+        </div>
+        <p class="gallery__note reveal">A proper photo set is on the to-do list — shopfront in morning light, the produce as it lands, the regulars who'd rather we didn't. This block is held for that.</p>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT / LETTERHEAD ─── -->
+    <section class="slab slab--steel" id="visit">
+      <div class="slab__inner">
+        <div class="slab__head reveal">
+          <span class="label" style="color: var(--ivory); opacity: 0.8;">04 · Visit</span>
+          <h2 style="color: var(--ivory);">Pop in. <em>We're already open.</em></h2>
+        </div>
+
+        <div class="letterhead">
+          <div class="reveal">
+            <div class="address-block">
+              <strong>Ashcroft Supermarket</strong><br>
+              47–53 Bute Street<br>
+              Luton, Bedfordshire<br>
+              LU1 2EP
+            </div>
+
+            <div class="hours" role="list" aria-label="Opening hours">
+              <div class="hours__row" role="listitem"><span>Monday – Saturday</span><span>7:00 — 22:00</span></div>
+              <div class="hours__row" role="listitem"><span>Sunday</span><span>8:00 — 21:00</span></div>
+              <div class="hours__row" role="listitem"><span>Bank holidays</span><span>Check the door</span></div>
+            </div>
+          </div>
+
+          <div class="map reveal" aria-label="Map to 47–53 Bute Street, Luton">
+            <iframe
+              title="Map showing Ashcroft Supermarket at 47–53 Bute Street, Luton LU1 2EP"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=47-53+Bute+Street+Luton+LU1+2EP&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer__inner">
+      <div class="footer__mark">Ashcroft.</div>
+      <div class="footer__meta">
+        47–53 Bute Street&nbsp;·&nbsp;Luton LU1 2EP<br>
+        Independent neighbourhood store
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
